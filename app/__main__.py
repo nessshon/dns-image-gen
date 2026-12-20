@@ -11,12 +11,17 @@ from .render.image import gg as image_gg
 from .render.image import gram as image_gram
 from .render.image import tme as image_tme
 from .render.image import ton as image_ton
+from .render.preview import gg as preview_gg
+from .render.preview import gram as preview_gram
+from .render.preview import tme as preview_tme
+from .render.preview import ton as preview_ton
 
 app = FastAPI(openapi_url=None, docs_url=None, redoc_url=None)
 
 POOL = ThreadPoolExecutor(4)
 STYLES = {
     "image": {"t.me": image_tme, "gram": image_gram, "ton": image_ton, "gg": image_gg},
+    "preview": {"t.me": preview_tme, "gram": preview_gram, "ton": preview_ton, "gg": preview_gg},
 }
 FORMATS = {"webp": "image/webp", "png": "image/png"}
 LABEL = re.compile(r"^[a-z0-9]([a-z0-9_-]*[a-z0-9])?$")
@@ -62,6 +67,11 @@ def health() -> Response:
 @app.get("/image/{filename}")
 async def image(filename: str) -> Response:
     return await _respond(*_parse("image", filename))
+
+
+@app.get("/preview/{filename}")
+async def preview(filename: str) -> Response:
+    return await _respond(*_parse("preview", filename))
 
 
 @app.get("/{filename}")

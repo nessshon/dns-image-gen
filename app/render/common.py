@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ASSETS = Path(__file__).parent.parent / "assets"
 SIZE = 1000
 DESIGN = 1500
+PREVIEW_CY = 375  # the middle of a 1000x500 preview, in design units
 
 WHITE, BLACK, DARK, GREY = (255, 255, 255), (0, 0, 0), (45, 45, 50), (125, 140, 154)
 SHADOW = ((20, 95, 12), (16, 6, 4))  # opacity, blur, y-offset
