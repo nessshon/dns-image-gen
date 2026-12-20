@@ -1,5 +1,5 @@
+import hashlib
 import io
-import zlib
 from functools import cache
 from pathlib import Path
 
@@ -13,9 +13,8 @@ WHITE, BLACK, DARK, GREY = (255, 255, 255), (0, 0, 0), (45, 45, 50), (125, 140, 
 SHADOW = ((20, 95, 12), (16, 6, 4))  # opacity, blur, y-offset
 
 TME_COLORS = (
-    (216, 104, 80), (48, 120, 136), (152, 128, 80), (96, 160, 72), (56, 160, 104), (17, 21, 24),
-    (208, 88, 152), (88, 96, 208), (104, 120, 136), (112, 88, 152), (120, 96, 64), (136, 96, 224),
-    (48, 136, 232), (152, 72, 72), (184, 96, 216), (192, 152, 56),
+    "#66A14D", "#288576", "#5863D1", "#377E8A", "#998655", "#8D66E3", "#111518", "#6F7D8A", "#984D4B", "#D47650",
+    "#E06054", "#BD66DA", "#3BA76E", "#14ACB9", "#43A34E", "#C49A3F", "#7A6147", "#73589A", "#368DEB", "#D35E9E",
 )  # fmt: skip
 
 
@@ -108,7 +107,7 @@ def _pill(
     width: float,
     height: float,
     radius: float,
-    fill: tuple,
+    fill: tuple | str,
     shadow: bool = False,
 ) -> None:
     h, r = round(height), round(radius)
@@ -189,7 +188,9 @@ def render_tme(name: str) -> bytes:
     """Not a _card: the pill scales with the label and a caption sits below it."""
     canvas = _background("t.me", name)
     draw = ImageDraw.Draw(canvas)
-    color = TME_COLORS[zlib.crc32(name.split(".")[0].encode()) % len(TME_COLORS)]
+    # the pill color Fragment draws on its username NFT images
+    digest = hashlib.sha256(name.split(".")[0].encode()).digest()
+    color = TME_COLORS[int.from_bytes(digest[:4], "little") % len(TME_COLORS)]
 
     full = _font_size_for_xheight(80, "tme/font.otf")
     text, size, width = _fit(draw, "@", name, "", "tme/font.otf", full, u(1144), u(88))
