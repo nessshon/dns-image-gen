@@ -1,0 +1,6 @@
+SF Pro Rounded Bold
+Copyright (c) Apple Inc. All rights reserved.
+
+The font is licensed by Apple under the License Agreement for the Apple San Francisco
+Font, available at https://developer.apple.com/fonts/. It is not covered by this
+repository's MIT License.

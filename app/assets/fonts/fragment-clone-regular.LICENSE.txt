@@ -1,0 +1,4 @@
+Fragment Clone Regular
+
+Made for this project to match the lettering on Fragment username cards.
+Distributed with this repository under its MIT License, see LICENSE in the repository root.
